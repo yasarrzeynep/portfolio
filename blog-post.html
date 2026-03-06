@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Post — Zeynep Yaşar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: var(--accent); z-index: 200;
+      width: 0%; transition: width 0.1s linear;
+    }
+    .post-toc {
+      position: sticky; top: 100px;
+      font-size: 0.76rem; color: var(--text3);
+    }
+    .post-toc-title {
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text3); margin-bottom: 16px;
+    }
+    .post-toc a {
+      display: block; padding: 5px 0;
+      border-left: 2px solid var(--border);
+      padding-left: 14px; color: var(--text3);
+      transition: all var(--transition); margin-bottom: 4px;
+    }
+    .post-toc a:hover, .post-toc a.active {
+      color: var(--accent); border-left-color: var(--accent);
+    }
+    .post-layout {
+      display: grid; grid-template-columns: 1fr 220px;
+      gap: 60px; max-width: 1040px; margin: 0 auto;
+      padding: 0 32px 100px;
+    }
+    .post-share {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 48px; padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .share-btn {
+      font-family: var(--font-body); font-size: 0.72rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text3); border: 1px solid var(--border);
+      padding: 7px 16px; border-radius: var(--radius-sm);
+      transition: all var(--transition); cursor: pointer;
+    }
+    .share-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .post-nav {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-top: 64px; border-top: 1px solid var(--border); padding-top: 40px;
+    }
+    .post-nav-item {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      transition: all var(--transition);
+    }
+    .post-nav-item:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .post-nav-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-bottom: 8px; }
+    .post-nav-title { font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; line-height: 1.3; color: var(--text); }
+    .post-nav-item.next { text-align: right; }
+    @media (max-width: 900px) {
+      .post-layout { grid-template-columns: 1fr; }
+      .post-toc { display: none; }
+    }
+    @media (max-width: 768px) {
+      .post-nav { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">zy<span>asar</span></a>
+    <div class="nav-links">
+      <a href="index.html#about" data-i18n="nav.about">About</a>
+      <a href="index.html#skills" data-i18n="nav.skills">Skills</a>
+      <a href="index.html#experience" data-i18n="nav.experience">Experience</a>
+      <a href="blog.html" data-i18n="nav.blog" style="color:var(--accent)">Blog</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about">About</a>
+  <a href="blog.html">Blog</a>
+  <a href="index.html#contact">Contact</a>
+</div>
+
+<!-- POST HERO -->
+<div class="post-hero">
+  <div class="container">
+    <a href="blog.html" class="post-back">← Back to Blog</a>
+    <span class="post-cat" id="postCat">Cybersecurity</span>
+    <h1 class="post-title" id="postTitle">Zero-Trust Architecture: Why Perimeter Security Is Dead</h1>
+    <div class="post-meta">
+      <span>Zeynep Yaşar</span>
+      <span class="sep">·</span>
+      <span id="postDate">January 2025</span>
+      <span class="sep">·</span>
+      <span id="postRead">6 min read</span>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT: BODY + TOC -->
+<div class="post-layout">
+  <!-- MAIN CONTENT -->
+  <article class="post-body" id="postBody">
+
+    <p>The traditional security model assumed that everything inside the network perimeter could be trusted. Build a strong enough wall, and you'd be safe. In 2024, that model is not just outdated — it's actively dangerous.</p>
+
+    <h2 id="the-problem">The Problem With Perimeter Security</h2>
+    <p>Perimeter security works on a simple assumption: the outside is hostile, the inside is friendly. Once you're inside the network, you get broad access to resources. This is the castle-and-moat model — impressive from the outside, but catastrophically vulnerable once anyone gets through the gate.</p>
+    <p>The modern attack surface has shattered this model. Remote work, cloud infrastructure, SaaS applications, and mobile devices mean the "perimeter" no longer has a clear boundary. Your employees are working from coffee shops, your data lives in AWS, and your applications are served from edge nodes in 40 countries.</p>
+
+    <blockquote>
+      "Never trust, always verify" — the founding principle of Zero-Trust architecture.
+    </blockquote>
+
+    <h2 id="what-is-zero-trust">What Zero-Trust Actually Means</h2>
+    <p>Zero-Trust is not a product you can buy. It's an architectural philosophy built on three principles:</p>
+    <ul>
+      <li><strong>Verify explicitly:</strong> Always authenticate and authorize based on all available data points — identity, location, device health, service or workload, data classification, and anomalies.</li>
+      <li><strong>Use least privilege access:</strong> Limit user access with just-in-time and just-enough-access, risk-based adaptive policies, and data protection.</li>
+      <li><strong>Assume breach:</strong> Minimize blast radius. Encrypt everything end-to-end. Use analytics to get visibility, drive threat detection, and improve defenses.</li>
+    </ul>
+
+    <h2 id="implementation">Practical Implementation</h2>
+    <p>When I implemented a simplified zero-trust model for a mid-size company's infrastructure, the first step was identity. Every request — human or machine — needed to prove who it was before accessing any resource.</p>
+
+    <pre><code># Example: Strict SSH access policy
+# /etc/ssh/sshd_config
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AllowUsers deploy@192.168.1.0/24
+MaxAuthTries 3
+ClientAliveInterval 300</code></pre>
+
+    <p>But SSH hardening is just the surface. The deeper work involves network micro-segmentation, where each service can only communicate with the specific services it needs — nothing more.</p>
+
+    <h2 id="monitoring">Continuous Monitoring</h2>
+    <p>Zero-trust without visibility is incomplete. You need to log everything, analyze patterns, and respond to anomalies in real time. This is where many implementations fall short — the policy is right but the observability is missing.</p>
+
+    <p>In practice, this means shipping logs to a central SIEM, setting up alerts for impossible logins (geographic anomalies, unusual hours), and conducting regular access reviews to prune stale permissions.</p>
+
+    <h2 id="conclusion">Conclusion</h2>
+    <p>Zero-trust isn't a silver bullet, and it isn't cheap to implement properly. But in a world where breaches are a matter of when, not if — assuming you've already been compromised and designing your systems accordingly is the only rational approach.</p>
+    <p>Start with identity. Add micro-segmentation. Build observability. The perimeter is dead. Build for a world without it.</p>
+
+    <div class="post-tags">
+      <span class="post-tag">Cybersecurity</span>
+      <span class="post-tag">Networking</span>
+      <span class="post-tag">Architecture</span>
+      <span class="post-tag">Linux</span>
+    </div>
+
+    <div class="post-share">
+      <span style="font-size:0.72rem;color:var(--text3);letter-spacing:0.08em;text-transform:uppercase;align-self:center;">Share:</span>
+      <button class="share-btn" onclick="navigator.clipboard.writeText(location.href);this.textContent='Copied!';setTimeout(()=>this.textContent='Copy Link',2000)">Copy Link</button>
+      <a href="https://twitter.com/intent/tweet?url=&text=Zero-Trust+Architecture" target="_blank" class="share-btn">Twitter / X</a>
+      <a href="https://www.linkedin.com/shareArticle?mini=true&url=" target="_blank" class="share-btn">LinkedIn</a>
+    </div>
+
+    <!-- POST NAV -->
+    <div class="post-nav">
+      <a href="blog-post.html?id=3" class="post-nav-item">
+        <div class="post-nav-label">← Previous</div>
+        <div class="post-nav-title">How I Drove a 40% Revenue Increase Through Technical SEO</div>
+      </a>
+      <a href="blog-post.html?id=2" class="post-nav-item next">
+        <div class="post-nav-label">Next →</div>
+        <div class="post-nav-title">Automating Disaster Recovery with Bash & rsync</div>
+      </a>
+    </div>
+
+  </article>
+
+  <!-- TABLE OF CONTENTS -->
+  <aside>
+    <div class="post-toc">
+      <div class="post-toc-title">On This Page</div>
+      <a href="#the-problem" class="toc-link">The Problem</a>
+      <a href="#what-is-zero-trust" class="toc-link">What Is Zero-Trust</a>
+      <a href="#implementation" class="toc-link">Implementation</a>
+      <a href="#monitoring" class="toc-link">Monitoring</a>
+      <a href="#conclusion" class="toc-link">Conclusion</a>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <span class="footer-logo">zy<span>asar</span></span>
+    <span class="footer-copy" data-i18n="footer.copy">© 2025 Zeynep Yaşar. All rights reserved.</span>
+    <a href="blog.html" style="font-size:0.72rem;color:var(--text3)">← All Posts</a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // Reading progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const body = document.body;
+    const html = document.documentElement;
+    const total = Math.max(body.scrollHeight, html.scrollHeight) - window.innerHeight;
+    const pct = (window.scrollY / total) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // Active TOC link
+  const headings = document.querySelectorAll('.post-body h2[id]');
+  const tocLinks = document.querySelectorAll('.toc-link');
+  window.addEventListener('scroll', () => {
+    let active = '';
+    headings.forEach(h => {
+      if (window.scrollY >= h.offsetTop - 160) active = h.id;
+    });
+    tocLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + active);
+    });
+  });
+
+  // ── HOW TO ADD A NEW BLOG POST ──────────────────
+  // 1. Copy this entire blog-post.html file
+  // 2. Rename it (e.g. blog-post-2.html) OR use URL params (?id=2)
+  // 3. Update: post-cat, post-title, postDate, postRead, postBody content
+  // 4. Update post-tags and post-nav links
+  // 5. Add a new blog-card in blog.html and index.html pointing to your new file
+  // ────────────────────────────────────────────────
+</script>
+</body>
+</html>

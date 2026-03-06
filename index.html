@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeynep Yaşar — @zyasar</title>
+  <meta name="description" content="Systems Engineer & Developer — Network Infrastructure, Cybersecurity, Full-Stack Development">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">zy<span>asar</span></a>
+    <div class="nav-links">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#experience" data-i18n="nav.experience">Experience</a>
+      <a href="blog.html" data-i18n="nav.blog">Blog</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" data-i18n="nav.about">About</a>
+  <a href="#skills" data-i18n="nav.skills">Skills</a>
+  <a href="#experience" data-i18n="nav.experience">Experience</a>
+  <a href="blog.html" data-i18n="nav.blog">Blog</a>
+  <a href="#contact" data-i18n="nav.contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag" data-i18n="hero.tag">Systems Engineer & Developer</div>
+    <h1 class="hero-name">
+      <span class="line-reveal">Zeynep</span>
+      <span class="line-reveal delay-1">Yaşar</span>
+    </h1>
+    <p class="hero-bio" data-i18n="hero.bio">
+      Network infrastructure, server systems & software development — turning technology into measurable impact.
+    </p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary" data-i18n="hero.cta1">View Experience</a>
+      <a href="#contact" class="btn-ghost" data-i18n="hero.cta2">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">40%</span>
+        <span class="stat-label" data-i18n="hero.stat1">Revenue Growth</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">24/7</span>
+        <span class="stat-label" data-i18n="hero.stat2">System Uptime</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">B2+</span>
+        <span class="stat-label" data-i18n="hero.stat3">English Level</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <span data-i18n="hero.scroll">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label" data-i18n="about.label">// 01 — About</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title" data-i18n="about.title">Passionate about<br><em>systems architecture</em></h2>
+        <p data-i18n="about.p1">I hold a strong academic foundation in network infrastructure, server systems, and software development. My expertise spans Unix system administration, cybersecurity, and advanced programming in Python, C, C++, and C#.</p>
+        <p data-i18n="about.p2">I use these competencies to ensure IT systems run continuously, securely, and at maximum performance. I approach system architectures holistically — technology isn't just a profession for me, it's a passion.</p>
+        <div class="about-hobbies">
+          <div class="hobby-chip">🤖 <span data-i18n="about.hobby1">3D Printing & Mini Robots</span></div>
+          <div class="hobby-chip">🔧 <span data-i18n="about.hobby2">Microcontroller Programming</span></div>
+          <div class="hobby-chip">📖 <span data-i18n="about.hobby3">Reading & Writing</span></div>
+          <div class="hobby-chip">🎧 <span data-i18n="about.hobby4">Music</span></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="terminal-card">
+          <div class="terminal-bar">
+            <span class="t-dot red"></span>
+            <span class="t-dot yellow"></span>
+            <span class="t-dot green"></span>
+            <span class="t-title">zyasar@portfolio:~</span>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <div class="t-line"><span class="t-prompt">❯</span> <span class="t-cmd">whoami</span></div>
+            <div class="t-line t-out">zeynep yaşar — systems engineer</div>
+            <div class="t-line"><span class="t-prompt">❯</span> <span class="t-cmd">cat skills.txt</span></div>
+            <div class="t-line t-out">Python · C · C++ · C#</div>
+            <div class="t-line t-out">Linux · Windows Server</div>
+            <div class="t-line t-out">Networking · Cybersecurity</div>
+            <div class="t-line t-out">Web · Mobile · UX</div>
+            <div class="t-line"><span class="t-prompt">❯</span> <span class="t-cmd">uptime</span></div>
+            <div class="t-line t-out">systems: always on ✓</div>
+            <div class="t-line"><span class="t-prompt">❯</span> <span class="t-cursor-blink">█</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label" data-i18n="skills.label">// 02 — Skills</div>
+    <h2 class="section-title" data-i18n="skills.title">Technical<br><em>Expertise</em></h2>
+    <div class="skills-grid">
+
+      <div class="skill-card" data-delay="0">
+        <div class="skill-icon">⌨️</div>
+        <h3 data-i18n="skills.s1.title">Software & Development</h3>
+        <ul>
+          <li>Python · C · C++ · C#</li>
+          <li data-i18n="skills.s1.li2">OOP & Advanced Algorithms</li>
+          <li data-i18n="skills.s1.li3">Data Structures</li>
+          <li data-i18n="skills.s1.li4">Relational Database Programming</li>
+          <li data-i18n="skills.s1.li5">Web & Mobile App Development</li>
+          <li data-i18n="skills.s1.li6">UX Design</li>
+        </ul>
+        <div class="skill-tag-row">
+          <span class="stag">Python</span>
+          <span class="stag">C++</span>
+          <span class="stag">C#</span>
+          <span class="stag">OOP</span>
+        </div>
+      </div>
+
+      <div class="skill-card" data-delay="100">
+        <div class="skill-icon">🖧</div>
+        <h3 data-i18n="skills.s2.title">System & Network</h3>
+        <ul>
+          <li data-i18n="skills.s2.li1">Unix / Linux Administration</li>
+          <li data-i18n="skills.s2.li2">Windows Server Architecture</li>
+          <li data-i18n="skills.s2.li3">Routing & Switching</li>
+          <li data-i18n="skills.s2.li4">LAN / WAN Configuration</li>
+          <li>TCP/IP · DNS · DHCP</li>
+          <li data-i18n="skills.s2.li6">Disaster Recovery</li>
+        </ul>
+        <div class="skill-tag-row">
+          <span class="stag">Linux</span>
+          <span class="stag">TCP/IP</span>
+          <span class="stag">DNS</span>
+          <span class="stag">WAN</span>
+        </div>
+      </div>
+
+      <div class="skill-card" data-delay="200">
+        <div class="skill-icon">🔒</div>
+        <h3 data-i18n="skills.s3.title">Security & Infrastructure</h3>
+        <ul>
+          <li data-i18n="skills.s3.li1">Cybersecurity Fundamentals</li>
+          <li data-i18n="skills.s3.li2">Network & Info Security Policies</li>
+          <li data-i18n="skills.s3.li3">Data Protection</li>
+          <li data-i18n="skills.s3.li4">High Availability Systems</li>
+          <li data-i18n="skills.s3.li5">Real-time Backup Solutions</li>
+          <li data-i18n="skills.s3.li6">Performance Optimization</li>
+        </ul>
+        <div class="skill-tag-row">
+          <span class="stag">CyberSec</span>
+          <span class="stag">HA</span>
+          <span class="stag">Backup</span>
+        </div>
+      </div>
+
+      <div class="skill-card" data-delay="300">
+        <div class="skill-icon">🌐</div>
+        <h3 data-i18n="skills.s4.title">Web & Digital Strategy</h3>
+        <ul>
+          <li data-i18n="skills.s4.li1">Full-stack Web Development</li>
+          <li data-i18n="skills.s4.li2">Server Infrastructure Management</li>
+          <li data-i18n="skills.s4.li3">Performance Optimization</li>
+          <li data-i18n="skills.s4.li4">B2B Digital Content Strategy</li>
+          <li data-i18n="skills.s4.li5">LinkedIn & Social Strategy</li>
+          <li>SEO / Technical SEO</li>
+        </ul>
+        <div class="skill-tag-row">
+          <span class="stag">Full-Stack</span>
+          <span class="stag">SEO</span>
+          <span class="stag">B2B</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LANGUAGE BAR -->
+    <div class="lang-section">
+      <div class="lang-item">
+        <div class="lang-info">
+          <span data-i18n="skills.lang.turkish">Turkish</span>
+          <span class="lang-level" data-i18n="skills.lang.native">Native</span>
+        </div>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-info">
+          <span>English</span>
+          <span class="lang-level">B2</span>
+        </div>
+        <div class="lang-bar"><div class="lang-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label" data-i18n="exp.label">// 03 — Experience</div>
+    <h2 class="section-title" data-i18n="exp.title">Work<br><em>History</em></h2>
+    <div class="exp-timeline">
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">TEDI Discount</div>
+              <div class="exp-role" data-i18n="exp.tedi.role">IT Systems Engineer</div>
+            </div>
+            <div class="exp-badge" data-i18n="exp.tedi.badge">Systems</div>
+          </div>
+          <ul class="exp-list">
+            <li data-i18n="exp.tedi.li1">Implemented real-time data backups and disaster recovery scenarios ensuring 24/7 uptime of critical systems to high-availability standards.</li>
+          </ul>
+          <div class="exp-tags">
+            <span>Linux</span><span>Backup</span><span>HA</span><span>DR Planning</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company">ACES Process</div>
+              <div class="exp-role" data-i18n="exp.aces.role">Web & Infrastructure Manager</div>
+            </div>
+            <div class="exp-badge exp-badge-orange" data-i18n="exp.aces.badge">Web + Infra</div>
+          </div>
+          <ul class="exp-list">
+            <li data-i18n="exp.aces.li1">Led full management of the company website's UI, performance, and infrastructure; simultaneously crafted LinkedIn and global B2B digital content strategies.</li>
+            <li data-i18n="exp.aces.li2">Managed end-to-end web projects including user-friendly design, server infrastructure optimization, and uptime — driving a <strong>40% increase</strong> in stable company revenue.</li>
+          </ul>
+          <div class="exp-tags">
+            <span>Web Dev</span><span>Server Mgmt</span><span>B2B</span><span>LinkedIn</span><span>SEO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-dot"></div>
+        <div class="exp-card">
+          <div class="exp-header">
+            <div>
+              <div class="exp-company" data-i18n="exp.freelance.company">Freelance & Projects</div>
+              <div class="exp-role" data-i18n="exp.freelance.role">Full-Stack Developer & System Architect</div>
+            </div>
+            <div class="exp-badge exp-badge-green" data-i18n="exp.freelance.badge">Projects</div>
+          </div>
+          <ul class="exp-list">
+            <li data-i18n="exp.freelance.li1">Designed and built user-centric web platforms with integrated server-side architecture and performance tuning.</li>
+            <li data-i18n="exp.freelance.li2">Developed robotic mechanisms and microcontroller software as personal R&D projects.</li>
+          </ul>
+          <div class="exp-tags">
+            <span>Full-Stack</span><span>Robotics</span><span>MCU</span><span>UX</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section id="blog-preview">
+  <div class="container">
+    <div class="section-label" data-i18n="blog.label">// 04 — Blog</div>
+    <div class="blog-header-row">
+      <h2 class="section-title" data-i18n="blog.title">Latest<br><em>Writings</em></h2>
+      <a href="blog.html" class="btn-ghost-sm" data-i18n="blog.all">View All →</a>
+    </div>
+    <div class="blog-grid" id="blogGrid">
+
+      <a href="blog-post.html?id=1" class="blog-card">
+        <div class="blog-card-cat" data-i18n="blogpost.1.cat">Cybersecurity</div>
+        <h3 data-i18n="blogpost.1.title">Zero-Trust Architecture: Why Perimeter Security Is Dead</h3>
+        <p data-i18n="blogpost.1.excerpt">Modern networks can't rely on castle-and-moat thinking. Here's how zero-trust changes everything about how we protect systems.</p>
+        <div class="blog-card-footer">
+          <span data-i18n="blogpost.1.date">Jan 2025</span>
+          <span class="read-time">6 min read</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html?id=2" class="blog-card blog-card-dark">
+        <div class="blog-card-cat" data-i18n="blogpost.2.cat">Linux</div>
+        <h3 data-i18n="blogpost.2.title">Automating Disaster Recovery with Bash & rsync</h3>
+        <p data-i18n="blogpost.2.excerpt">A practical walkthrough of setting up automated backup pipelines that actually work when you need them most.</p>
+        <div class="blog-card-footer">
+          <span data-i18n="blogpost.2.date">Dec 2024</span>
+          <span class="read-time">8 min read</span>
+        </div>
+      </a>
+
+      <a href="blog-post.html?id=3" class="blog-card">
+        <div class="blog-card-cat" data-i18n="blogpost.3.cat">Web Performance</div>
+        <h3 data-i18n="blogpost.3.title">How I Drove a 40% Revenue Increase Through Technical SEO</h3>
+        <p data-i18n="blogpost.3.excerpt">The intersection of server performance, Core Web Vitals, and business outcomes — a real case study.</p>
+        <div class="blog-card-footer">
+          <span data-i18n="blogpost.3.date">Nov 2024</span>
+          <span class="read-time">5 min read</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label" data-i18n="contact.label">// 05 — Contact</div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2 class="section-title" data-i18n="contact.title">Let's build<br><em>something great.</em></h2>
+        <p data-i18n="contact.desc">Open to new opportunities, collaborations, and interesting conversations about systems, code, and infrastructure.</p>
+        <div class="contact-links">
+          <a href="mailto:yasarzeynep910@gmail.com" class="contact-link">
+            <span class="cl-icon">✉</span>
+            <span>yasarzeynep910@gmail.com</span>
+          </a>
+          <a href="https://www.linkedin.com/in/z-yasar-1b3461308/" target="_blank" class="contact-link">
+            <span class="cl-icon">in</span>
+            <span>linkedin.com/in/zyasar</span>
+          </a>
+          <a href="https://github.com/yasarrzeynep/yasar-zeynep-main" target="_blank" class="contact-link">
+            <span class="cl-icon">gh</span>
+            <span>github.com/zyasar</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label data-i18n="contact.name">Name</label>
+            <input type="text" placeholder="Your name" data-i18n-placeholder="contact.nameph">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label data-i18n="contact.msg">Message</label>
+            <textarea rows="4" placeholder="What's on your mind?" data-i18n-placeholder="contact.msgph"></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width" data-i18n="contact.send">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <span class="footer-logo">zy<span>asar</span></span>
+    <span class="footer-copy" data-i18n="footer.copy">© 2025 Zeynep Yaşar. All rights reserved.</span>
+    <span class="footer-made" data-i18n="footer.made">Designed & built by @zyasar</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Zeynep Yaşar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">zy<span>asar</span></a>
+    <div class="nav-links">
+      <a href="index.html#about" data-i18n="nav.about">About</a>
+      <a href="index.html#skills" data-i18n="nav.skills">Skills</a>
+      <a href="index.html#experience" data-i18n="nav.experience">Experience</a>
+      <a href="blog.html" data-i18n="nav.blog" style="color:var(--accent)">Blog</a>
+      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="tr">TR</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#about" data-i18n="nav.about">About</a>
+  <a href="index.html#skills" data-i18n="nav.skills">Skills</a>
+  <a href="index.html#experience" data-i18n="nav.experience">Experience</a>
+  <a href="blog.html" data-i18n="nav.blog">Blog</a>
+  <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+</div>
+
+<!-- BLOG HERO -->
+<section class="blog-hero">
+  <div class="container">
+    <div class="section-label" id="blog-section-label">// zyasar — blog</div>
+    <h1>Writing about <em>systems,</em><br>code & the web.</h1>
+    <p id="blog-subtitle">Thoughts on cybersecurity, infrastructure, Linux, and web performance.</p>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="container">
+  <div class="blog-filters">
+    <button class="filter-btn active" data-filter="all" id="filter-all">All</button>
+    <button class="filter-btn" data-filter="cybersecurity" id="filter-cyber">Cybersecurity</button>
+    <button class="filter-btn" data-filter="linux" id="filter-linux">Linux</button>
+    <button class="filter-btn" data-filter="web" id="filter-web">Web & Performance</button>
+    <button class="filter-btn" data-filter="infrastructure" id="filter-infra">Infrastructure</button>
+  </div>
+</div>
+
+<!-- BLOG GRID -->
+<div class="container">
+  <div class="blog-full-grid" id="blogGrid">
+
+    <!-- FEATURED -->
+    <a href="blog-post.html?id=1" class="blog-card-large" data-category="cybersecurity">
+      <div class="blog-card-large-content">
+        <div class="blog-card-cat" data-i18n="blogpost.1.cat">Cybersecurity</div>
+        <h2 data-i18n="blogpost.1.title">Zero-Trust Architecture: Why Perimeter Security Is Dead</h2>
+        <p data-i18n="blogpost.1.excerpt">Modern networks can't rely on castle-and-moat thinking. Here's how zero-trust changes everything about how we protect systems.</p>
+        <div class="blog-card-footer">
+          <span data-i18n="blogpost.1.date">Jan 2025</span>
+          <span class="read-time">6 min read</span>
+        </div>
+      </div>
+      <div class="blog-card-large-img">🔐</div>
+    </a>
+
+    <!-- REGULAR CARDS -->
+    <a href="blog-post.html?id=2" class="blog-card blog-card-dark" data-category="linux">
+      <div class="blog-card-cat" data-i18n="blogpost.2.cat">Linux</div>
+      <h3 data-i18n="blogpost.2.title">Automating Disaster Recovery with Bash & rsync</h3>
+      <p data-i18n="blogpost.2.excerpt">A practical walkthrough of setting up automated backup pipelines that actually work when you need them most.</p>
+      <div class="blog-card-footer">
+        <span data-i18n="blogpost.2.date">Dec 2024</span>
+        <span class="read-time">8 min read</span>
+      </div>
+    </a>
+
+    <a href="blog-post.html?id=3" class="blog-card" data-category="web">
+      <div class="blog-card-cat" data-i18n="blogpost.3.cat">Web Performance</div>
+      <h3 data-i18n="blogpost.3.title">How I Drove a 40% Revenue Increase Through Technical SEO</h3>
+      <p data-i18n="blogpost.3.excerpt">The intersection of server performance, Core Web Vitals, and business outcomes — a real case study.</p>
+      <div class="blog-card-footer">
+        <span data-i18n="blogpost.3.date">Nov 2024</span>
+        <span class="read-time">5 min read</span>
+      </div>
+    </a>
+
+    <a href="blog-post.html?id=4" class="blog-card" data-category="infrastructure">
+      <div class="blog-card-cat">Infrastructure</div>
+      <h3>High Availability Patterns for Small Teams</h3>
+      <p>You don't need enterprise budgets to achieve enterprise-level uptime. Here are the patterns that actually matter.</p>
+      <div class="blog-card-footer">
+        <span>Oct 2024</span>
+        <span class="read-time">7 min read</span>
+      </div>
+    </a>
+
+    <a href="blog-post.html?id=5" class="blog-card blog-card-dark" data-category="linux">
+      <div class="blog-card-cat">Linux</div>
+      <h3>Unix Philosophy in Modern DevOps</h3>
+      <p>The principles written in the 1970s are more relevant than ever. Here's how they apply to modern infrastructure.</p>
+      <div class="blog-card-footer">
+        <span>Sep 2024</span>
+        <span class="read-time">4 min read</span>
+      </div>
+    </a>
+
+    <a href="blog-post.html?id=6" class="blog-card" data-category="cybersecurity">
+      <div class="blog-card-cat">Cybersecurity</div>
+      <h3>Network Segmentation: The Defense Layer Nobody Talks About</h3>
+      <p>Firewalls get all the glory, but proper network segmentation might be your most powerful security control.</p>
+      <div class="blog-card-footer">
+        <span>Aug 2024</span>
+        <span class="read-time">6 min read</span>
+      </div>
+    </a>
+
+    <a href="blog-post.html?id=7" class="blog-card" data-category="web">
+      <div class="blog-card-cat">Web</div>
+      <h3>Building a B2B Web Strategy That Actually Converts</h3>
+      <p>Technical web work only matters if it drives business results. Here's the framework I use to connect both worlds.</p>
+      <div class="blog-card-footer">
+        <span>Jul 2024</span>
+        <span class="read-time">5 min read</span>
+      </div>
+    </a>
+
+    <a href="blog-post.html?id=8" class="blog-card blog-card-dark" data-category="infrastructure">
+      <div class="blog-card-cat">Infrastructure</div>
+      <h3>3D Printing My Own Server Rack Accessories</h3>
+      <p>When the right cable management solution doesn't exist, you design and print it yourself.</p>
+      <div class="blog-card-footer">
+        <span>Jun 2024</span>
+        <span class="read-time">3 min read</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- ADD POST BUTTON (for admin use) -->
+  <div style="text-align:center; padding: 60px 0 80px;">
+    <p style="font-size:0.78rem;color:var(--text3);margin-bottom:16px;" id="new-post-hint">
+      Adding a new post? Duplicate a blog-card block above and update the content.
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <span class="footer-logo">zy<span>asar</span></span>
+    <span class="footer-copy" data-i18n="footer.copy">© 2025 Zeynep Yaşar. All rights reserved.</span>
+    <span class="footer-made" data-i18n="footer.made">Designed & built by zyasar</span>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+  // Filter logic
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#blogGrid [data-category]');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.style.display = show ? '' : 'none';
+        card.style.opacity = show ? '1' : '0';
+      });
+    });
+  });
+</script>
+</body>
+</html>
